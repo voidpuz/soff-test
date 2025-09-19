@@ -17,4 +17,6 @@ class Command(BaseCommand):
         parser.add_argument("--total", type=int, default=100000)
 
     def handle(self, *args, **options):
-        generate_products.delay(batch_size=options["batch_size"], total=options["total"])
+        generate_products.delay(
+            batch_size=options["batch_size"], total=options["total"]
+        )
